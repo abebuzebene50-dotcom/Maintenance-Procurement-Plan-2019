@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የ2019 የግዥ ፍላጎት ዕቅድ — Road Maintenance Procurement Plan 2019</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #c8a84b;
+    --accent-dark: #8b6914;
+    --rust: #b5451b;
+    --sage: #4a6741;
+    --rule: #c8a84b33;
+    --shadow: rgba(26,26,46,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--rule) 39px, var(--rule) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--rule) 39px, var(--rule) 40px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.active { display: block; }
+
+  /* ── LOGIN ── */
+  #screen-login {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #screen-login.active { display: flex; }
+  .login-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 40px var(--shadow);
+    padding: 3rem 3.5rem;
+    width: 100%;
+    max-width: 420px;
+    border-top: 4px solid var(--accent);
+  }
+  .login-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .login-logo .org {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 0.4rem;
+  }
+  .login-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .login-logo .amh {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 0.85rem;
+    color: var(--rust);
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .login-divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust), var(--accent), var(--sage));
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+  .login-card label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.4rem;
+    margin-top: 1.1rem;
+  }
+  .login-card input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #d5cfc4;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: #faf8f4;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus { border-color: var(--accent); background: white; }
+  .login-btn {
+    width: 100%;
+    margin-top: 1.75rem;
+    padding: 0.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .login-btn:hover { background: var(--accent-dark); }
+  .login-error {
+    color: var(--rust);
+    font-size: 0.78rem;
+    margin-top: 0.75rem;
+    text-align: center;
+    display: none;
+  }
+
+  /* ── MAIN APP ── */
+  #screen-app { min-height: 100vh; }
+  .wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-top: 4px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--accent), var(--sage));
+    margin-top: 2rem;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .header-kicker {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .amharic-title {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--rust);
+    margin-top: 0.5rem;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: #555;
+  }
+  .meta-item { display: flex; align-items: center; gap: 0.4rem; }
+  .meta-item strong { color: var(--ink); }
+  .logout-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    margin-top: 0.5rem;
+  }
+  .logout-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ── CATEGORY TABS (Level 1) ── */
+  .cat-nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    padding: 0.6rem 1.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: transparent;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .cat-btn:hover { background: var(--ink); color: var(--paper); }
+  .cat-btn.active { background: var(--ink); color: var(--paper); }
+
+  /* ── REGION TABS (Level 2) ── */
+  .region-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--ink);
+    flex-wrap: wrap;
+  }
+  .region-btn {
+    background: transparent;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #777;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+  .region-btn:hover { color: var(--ink); }
+  .region-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    background: rgba(200,168,75,0.08);
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--accent);
+    flex-wrap: wrap;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-header .amh {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 0.9rem;
+    color: var(--rust);
+  }
+  .region-badge {
+    margin-left: auto;
+    background: var(--rust);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .count-badge {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: white;
+  }
+  thead th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    white-space: nowrap;
+    border-right: 1px solid rgba(245,240,232,0.15);
+  }
+  thead th:last-child { border-right: none; }
+  thead tr:first-child th {
+    background: #111122;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .quarter-header {
+    text-align: center;
+    border-left: 2px solid rgba(200,168,75,0.5);
+  }
+  tbody tr { border-bottom: 1px solid #e8e3d8; transition: background 0.15s; }
+  tbody tr:hover { background: rgba(200,168,75,0.07); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 0.55rem 0.85rem; color: var(--ink); vertical-align: middle; }
+  .td-no { font-weight: 600; color: var(--accent-dark); font-size: 0.75rem; width: 40px; text-align: center; }
+  .td-desc { font-weight: 400; min-width: 220px; }
+  .td-unit { color: #777; font-size: 0.75rem; font-style: italic; white-space: nowrap; }
+  .quarter-cell { border-left: 1px solid #e8e3d8; text-align: center; width: 80px; color: #aaa; font-size: 0.75rem; }
+  .amh-cell { font-family: 'Noto Sans Ethiopic', sans-serif; font-size: 0.8rem; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1.1rem;
+    background: rgba(200,168,75,0.07);
+    border-left: 3px solid var(--accent);
+    font-size: 0.78rem;
+    color: #666;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-pending { background: #aaa; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--accent);
+    font-size: 0.75rem;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  footer strong { color: var(--accent-dark); }
+
+  @media (max-width: 600px) {
+    .wrapper { padding: 1rem; }
+    h1 { font-size: 1.1rem; }
+    .cat-btn { padding: 0.5rem 1rem; font-size: 0.72rem; }
+    .region-btn { padding: 0.45rem 0.8rem; font-size: 0.7rem; }
+    .login-card { padding: 2rem 1.5rem; }
+  }
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: white !important; }
+  .cat-nav,.region-nav,.logout-btn,#toolbar,.legend,footer { display:none !important; }
+  .table-wrap { max-height:none !important; overflow:visible !important; box-shadow:none !important; }
+  table { font-size:10px; }
+}
+
+
+@media print {
+  .page-number {
+    position: fixed;
+    bottom: 5mm;
+    right: 10mm;
+    font-size: 10px;
+  }
+  .page-number:after {
+    content: "Page " counter(page);
+  }
+}
+
+/* ── APPROVAL SYSTEM ── */
+.approval-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #fff8e1;
+  border: 1.5px solid #f0c040;
+  border-left: 4px solid #c8a84b;
+  border-radius: 6px;
+  padding: 0.75rem 1.1rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: #7a5c00;
+  flex-wrap: wrap;
+}
+.approval-banner.approved {
+  background: #e8f5e9;
+  border-color: #66bb6a;
+  border-left-color: var(--sage);
+  color: #1b5e20;
+}
+.approval-banner.rejected {
+  background: #fdecea;
+  border-color: #ef9a9a;
+  border-left-color: var(--rust);
+  color: #7f0000;
+}
+.approval-banner .banner-icon { font-size: 1.2rem; flex-shrink: 0; }
+.approval-banner .banner-text { flex: 1; }
+.approval-banner .banner-text strong { display: block; font-size: 0.85rem; margin-bottom: 0.15rem; }
+.request-approval-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.request-approval-btn:hover { background: var(--accent-dark); }
+.request-approval-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+.download-locked-btn {
+  background: #ccc !important;
+  color: #888 !important;
+  border-color: #ccc !important;
+  cursor: not-allowed !important;
+  position: relative;
+}
+
+/* ── ADMIN APPROVAL PANEL ── */
+#screen-admin-approval {
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+#screen-admin-approval.active { display: block; }
+.approval-panel-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+.approval-panel-header {
+  border-top: 4px solid var(--accent);
+  padding: 2rem 0 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--accent);
+}
+.approval-panel-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+.approval-card {
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px var(--shadow);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-left: 4px solid #ccc;
+  transition: border-color 0.2s;
+}
+.approval-card.pending { border-left-color: #c8a84b; }
+.approval-card.approved { border-left-color: var(--sage); }
+.approval-card.rejected { border-left-color: var(--rust); }
+.approval-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e3d8;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.approval-card-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.approval-card-meta {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.2rem;
+}
+.approval-status-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+}
+.badge-pending { background: #fff8e1; color: #7a5c00; border: 1px solid #c8a84b; }
+.badge-approved { background: #e8f5e9; color: #1b5e20; border: 1px solid #66bb6a; }
+.badge-rejected { background: #fdecea; color: #7f0000; border: 1px solid #ef9a9a; }
+.approval-card-actions {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  align-items: center;
+}
+.approve-btn {
+  background: var(--sage);
+  color: white;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.approve-btn:hover { opacity: 0.85; }
+.reject-btn {
+  background: var(--rust);
+  color: white;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.reject-btn:hover { opacity: 0.85; }
+.approval-timestamp { font-size: 0.72rem; color: #aaa; margin-left: auto; }
+.no-requests-msg {
+  text-align: center;
+  padding: 3rem;
+  color: #aaa;
+  font-size: 0.9rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.admin-nav-btn {
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent-dark);
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.admin-nav-btn:hover, .admin-nav-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pending-count-dot {
+  display: inline-block;
+  background: var(--rust);
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 1: LOGIN
+══════════════════════════════════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="org">Addis Ababa City Roads Authority</div>
+      <h1>Road Maintenance<br>Procurement Plan</h1>
+      <span class="amh">የ2019 በጀት ዓመት — የግዥ ፍላጎት ዕቅድ</span>
+    </div>
+    <div class="login-divider"></div>
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter username" autocomplete="off">
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-error" id="login-error">Invalid username or password.</div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 2: MAIN APP
+══════════════════════════════════════════ -->
+<div id="screen-app" class="screen">
+<div class="wrapper">
+
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="header-kicker">Addis Ababa City Roads Authority · Budget Year 2019 E.C.</div>
+        <h1>Road Maintenance Procurement Plan</h1>
+        <div class="amharic-title">የ2019 በጀት ዓመት — የግዥ ፍላጎት ዕቅድ</div>
+        <div class="header-meta">
+          <div class="meta-item"><strong>Year:</strong> 2019 Ethiopian Calendar</div>
+          <div class="meta-item"><strong>Scope:</strong> Machinery, Vehicles &amp; Construction Materials</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;margin-top:0.5rem">
+        <span id="user-badge" style="font-size:0.72rem;font-weight:600;color:var(--accent-dark);letter-spacing:0.05em;padding:0.25rem 0.7rem;border:1px solid var(--rule);border-radius:3px;background:rgba(200,168,75,0.08)"></span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:flex-end">
+          <span id="admin-approval-btn-wrap" style="display:none">
+            <button class="admin-nav-btn" onclick="showApprovalPanel()" id="admin-panel-btn">&#128221; Approvals <span id="pending-badge" class="pending-count-dot" style="display:none">0</span></button>
+          </span>
+          <button class="logout-btn" onclick="doLogout()">&#9211; Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Level 1: Category Tabs -->
+  <nav class="cat-nav">
+    <button class="cat-btn active" onclick="switchCategory('machinery', this)">🚜 Machinery &amp; Vehicles</button>
+    <button class="cat-btn" onclick="switchCategory('materials', this)">🧱 Construction Materials</button>
+  </nav>
+
+  <!-- Level 2: Region Tabs (rendered dynamically based on user role) -->
+  <nav class="region-nav" id="region-nav"></nav>
+
+  <!-- Content Panel -->
+  <div id="content-panel"></div>
+
+  <footer>
+    <span>Document: <strong>መንገድ ጥገና 2019 — የግዥ ፍላጎት ዕቅድ</strong></span>
+    <span>Generated from source XLSX · All values as per original planning document</span>
+  </footer>
+
+</div>
+</div>
+
+<!-- SCREEN 3: ADMIN APPROVAL PANEL -->
+<div id="screen-admin-approval" class="screen">
+<div class="approval-panel-wrap">
+  <div class="approval-panel-header">
+    <div>
+      <div style="font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:0.4rem">Addis Ababa City Roads Authority &middot; Admin</div>
+      <h1>Download Approval Requests</h1>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-direction:column;align-items:flex-end">
+      <span id="admin-user-badge" style="font-size:0.72rem;font-weight:600;color:var(--accent-dark);letter-spacing:0.05em;padding:0.25rem 0.7rem;border:1px solid var(--rule);border-radius:3px;background:rgba(200,168,75,0.08)"></span>
+      <div style="display:flex;gap:0.5rem">
+        <button class="admin-nav-btn" onclick="showMainApp()">&#8592; Back to Plan</button>
+        <button class="logout-btn" onclick="doLogout()">&#9211; Sign Out</button>
+      </div>
+    </div>
+  </div>
+  <div id="approval-requests-list"></div>
+</div>
+</div>
+
+<script>
+// ── AUTH ──
+// admin: null region means access to all regions
+const USERS = {
+  admin:     { password: 'admin@zpmp',  region: null        },
+  central:   { password: 'central134@r', region: 'central'   },
+  north:     { password: 'north12@b',  region: 'north'     },
+  west:      { password: 'west250@d',  region: 'west'      },
+  south:     { password: 'south261@t', region: 'south'     },
+  east:      { password: 'east165@y',  region: 'east'      },
+  equipment: { password: 'equi77@m',   region: 'equipment' },
+  total:     { password: 'total@zpmp', region: 'total'     },
+};
+
+// Regions that feed into machinery totals (incl. equipment team)
+const MACHINERY_REGIONS = ['central','north','west','south','east','equipment'];
+// Regions that feed into materials totals (no equipment team)
+const MATERIALS_REGIONS = ['central','north','west','south','east'];
+// All regions shown to admin in nav
+const ALL_REGIONS = ['central','north','west','south','east','equipment','total'];
+
+let currentUser = null;
+
+// ── APPROVAL STORE ──
+// approvalRequests[key] = { user, region, category, status:'pending'|'approved'|'rejected', requestedAt, reviewedAt }
+const approvalRequests = {};
+
+function approvalKey(region, category) { return `${region}__${category}`; }
+
+function getApprovalStatus(region, category) {
+  const req = approvalRequests[approvalKey(region, category)];
+  return req ? req.status : null;
+}
+
+function isAdmin() { return currentUser && currentUser.region === null; }
+
+function pendingCount() {
+  return Object.values(approvalRequests).filter(r => r.status === 'pending').length;
+}
+
+function requestApproval() {
+  const key = approvalKey(currentRegion, currentCategory);
+  const existing = approvalRequests[key];
+  if (existing && (existing.status === 'pending' || existing.status === 'approved')) return;
+  approvalRequests[key] = {
+    user: currentUser.name,
+    region: currentRegion,
+    category: currentCategory,
+    status: 'pending',
+    requestedAt: new Date().toLocaleString('en-GB'),
+    reviewedAt: null
+  };
+  showToast('✔ Approval request submitted to Admin');
+  renderContent();
+}
+
+function adminApprove(key) {
+  if (approvalRequests[key]) {
+    approvalRequests[key].status = 'approved';
+    approvalRequests[key].reviewedAt = new Date().toLocaleString('en-GB');
+  }
+  updatePendingBadge();
+  renderApprovalPanel();
+}
+
+function adminReject(key) {
+  if (approvalRequests[key]) {
+    approvalRequests[key].status = 'rejected';
+    approvalRequests[key].reviewedAt = new Date().toLocaleString('en-GB');
+  }
+  updatePendingBadge();
+  renderApprovalPanel();
+}
+
+function renderApprovalPanel() {
+  const list = document.getElementById('approval-requests-list');
+  const all = Object.entries(approvalRequests);
+  // Sort: pending first
+  all.sort((a, b) => {
+    const order = { pending: 0, approved: 1, rejected: 2 };
+    return order[a[1].status] - order[b[1].status];
+  });
+
+  if (all.length === 0) {
+    list.innerHTML = '<div class="no-requests-msg">📭 No download approval requests yet.<br><span style="font-size:0.75rem;margin-top:0.5rem;display:block">Requests from regional users will appear here.</span></div>';
+    return;
+  }
+
+  list.innerHTML = all.map(([key, req]) => {
+    const catLabel = req.category === 'machinery' ? '🚜 Machinery & Vehicles' : '🧱 Construction Materials';
+    const statusBadge = {
+      pending:  '<span class="approval-status-badge badge-pending">⏳ Pending</span>',
+      approved: '<span class="approval-status-badge badge-approved">✅ Approved</span>',
+      rejected: '<span class="approval-status-badge badge-rejected">❌ Rejected</span>',
+    }[req.status];
+
+    const actions = req.status === 'pending' ? `
+      <button class="approve-btn" onclick="adminApprove('${key}')">✅ Approve Download</button>
+      <button class="reject-btn" onclick="adminReject('${key}')">❌ Reject</button>
+      <span class="approval-timestamp">Requested: ${req.requestedAt}</span>
+    ` : `
+      <span style="font-size:0.78rem;color:#888">Reviewed: ${req.reviewedAt || '—'}</span>
+      ${req.status === 'rejected' ? `<button class="approve-btn" onclick="adminApprove('${key}')" style="margin-left:0.5rem">✅ Approve Instead</button>` : ''}
+    `;
+
+    return `
+      <div class="approval-card ${req.status}">
+        <div class="approval-card-header">
+          <div>
+            <div class="approval-card-title">${regionLabel(req.region)} Region — ${catLabel}</div>
+            <div class="approval-card-meta">Requested by: <strong>${req.user}</strong> · ${req.requestedAt}</div>
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="approval-card-actions">${actions}</div>
+      </div>`;
+  }).join('');
+}
+
+function showApprovalPanel() {
+  document.getElementById('screen-app').classList.remove('active');
+  document.getElementById('screen-admin-approval').classList.add('active');
+  document.getElementById('admin-user-badge').textContent = '👤 Admin — All Regions';
+  renderApprovalPanel();
+}
+
+function showMainApp() {
+  document.getElementById('screen-admin-approval').classList.remove('active');
+  document.getElementById('screen-app').classList.add('active');
+  renderContent(); // refresh to update pending count badge
+}
+
+function doLogin() {
+  const u = document.getElementById('username').value.trim().toLowerCase();
+  const p = document.getElementById('password').value;
+  const user = USERS[u];
+  if (user && user.password === p) {
+    currentUser = { name: u, region: user.region };
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('screen-login').classList.remove('active');
+    document.getElementById('screen-app').classList.add('active');
+
+    // Set allowed regions
+    const allowed = currentUser.region ? [currentUser.region] : ALL_REGIONS;
+    currentRegion = allowed[0];
+    currentCategory = 'machinery';
+
+    // Build region nav (equipment only visible under machinery)
+    buildRegionNav('machinery');
+
+    // Update welcome badge & admin button
+    const uLabel = currentUser.region === 'equipment'
+      ? '👤 Equipment Team User'
+      : currentUser.region
+        ? `👤 ${regionLabel(currentUser.region)} Region User`
+        : '👤 Admin — All Regions';
+    document.getElementById('user-badge').textContent = uLabel;
+
+    // Show/hide admin approval button
+    const adminBtn = document.getElementById('admin-approval-btn-wrap');
+    if (adminBtn) adminBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+
+    // Reset category buttons
+    document.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+
+    renderContent();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+document.getElementById('password').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('screen-app').classList.remove('active');
+  document.getElementById('screen-admin-approval').classList.remove('active');
+  document.getElementById('screen-login').classList.add('active');
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+
+// ── STATE ──
+let currentCategory = 'machinery';
+let currentRegion   = 'central';
+
+function switchCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Equipment team only exists under machinery
+  buildRegionNav(cat);
+  renderContent();
+}
+function switchRegion(reg, btn) {
+  currentRegion = reg;
+  document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderContent();
+}
+
+function buildRegionNav(cat) {
+  if (!currentUser) return;
+  const nav = document.getElementById('region-nav');
+  if (!nav) return;
+
+  let allowed;
+  if (currentUser.region) {
+    // Single-region user; equipment user is hidden on materials tab
+    if (currentUser.region === 'equipment' && cat === 'materials') {
+      nav.style.display = 'none';
+      nav.innerHTML = '';
+      // Switch to a valid region for materials
+      currentRegion = 'central';
+      return;
+    }
+    allowed = [currentUser.region];
+  } else {
+    // Admin: show all regions, but hide equipment under materials
+    allowed = cat === 'machinery' ? ALL_REGIONS : ['central','north','west','south','east','total'];
+  }
+
+  // If current region is equipment and we're on materials, reset
+  if (currentRegion === 'equipment' && cat === 'materials') {
+    currentRegion = allowed[0];
+  }
+
+  nav.innerHTML = allowed.map((r, i) => {
+    const active = r === currentRegion ? ' active' : '';
+    return `<button class="region-btn${active}" onclick="switchRegion('${r}', this)">${regionLabel(r)}</button>`;
+  }).join('');
+  nav.style.display = allowed.length === 1 ? 'none' : 'flex';
+}
+
+// ── DATA ──
+const machineryItems = [
+  { no: 1, desc: "Paver", unit: "No" },
+  { no: 2, desc: "Pneumatic Roller", unit: "No" },
+  { no: 3, desc: "Double Drum Steel Roller (15 Tone)", unit: "No" },
+  { no: 4, desc: "Double Drum Steel Roller (7-10 Tone)", unit: "No" },
+  { no: 5, desc: "Double Drum Steel Roller (4 Tone)", unit: "No" },
+  { no: 6, desc: "Single Drum Roller (16 tone)", unit: "No" },
+  { no: 7, desc: "Asphalt Kettles (Caldas)", unit: "No" },
+  { no: 8, desc: "Asphalt Distributor (6000 Liter)", unit: "No" },
+  { no: 9, desc: "Wheel Excavator", unit: "No" },
+  { no: 10, desc: "Chain Excavator", unit: "No" },
+  { no: 11, desc: "Backhoe Loader", unit: "No" },
+  { no: 12, desc: "Mini Chain Excavator", unit: "No" },
+  { no: 13, desc: "Grader", unit: "No" },
+  { no: 14, desc: "Loader", unit: "No" },
+  { no: 15, desc: "Dozer", unit: "No" },
+  { no: 16, desc: "Dump Truck (5–8 m³)", unit: "No" },
+  { no: 17, desc: "Dump Truck (8–12 m³)", unit: "No" },
+  { no: 18, desc: "Dump Truck (12–16 m³)", unit: "No" },
+  { no: 19, desc: "Water Truck 20,000 lit", unit: "No" },
+  { no: 20, desc: "Compressor", unit: "No" },
+  { no: 21, desc: "Asphalt Milling Machine", unit: "No" },
+  { no: 22, desc: "Tractor", unit: "No" },
+  { no: 23, desc: "Asphalt Cutter", unit: "No" },
+  { no: 24, desc: "Generator (Light flood)", unit: "No" },
+  { no: 25, desc: "Plate Compactor", unit: "No" },
+  { no: 26, desc: "Lowbed", unit: "No" },
+  { no: 27, desc: "Mini tow Lowbed", unit: "No" },
+  { no: 28, desc: "Fuel Truck", unit: "No" },
+  { no: 29, desc: "Dumper", unit: "No" },
+  { no: 30, desc: "Cargo-Crane", unit: "No" },
+  { no: 31, desc: "Water Pump", unit: "No" },
+  { no: 32, desc: "Jet Master Truck (J-Truck)", unit: "No" },
+  { no: 33, desc: "Vacuum Truck (Suction)", unit: "No" },
+  { no: 34, desc: "High Bed", unit: "No" },
+  { no: 35, desc: "Hand Jack Hammer", unit: "No" },
+  { no: 36, desc: "Mobile Mixer", unit: "No" },
+  { no: 37, desc: "Vibrator", unit: "No" },
+  { no: 38, desc: "Curb-Stone Machine", unit: "No" },
+  { no: 39, desc: "Light Vehicle (Midi bus)", unit: "No" },
+  { no: 40, desc: "Light Vehicle (Pick Up)", unit: "No" },
+  { no: 41, desc: "Light Vehicle (Minibus)", unit: "No" },
+  { no: 42, desc: "Service TATA", unit: "No" },
+  { no: 43, desc: "Light Vehicle (Two-Tone)", unit: "No" },
+  { no: 44, desc: "Light Vehicle Towing Truck", unit: "No" },
+  { no: 45, desc: "Heavy Truck Towing Truck", unit: "No" },
+  { no: 46, desc: "Service Bus", unit: "No" },
+  { no: 47, desc: "Mid Truck (ISUZU)", unit: "No" },
+  { no: 48, desc: "Total Station", unit: "No" },
+  { no: 49, desc: "Level Set", unit: "No" },
+  { no: 50, desc: "Fork Lift", unit: "No" },
+  { no: 51, desc: "Welding Machine", unit: "No" },
+  { no: 52, desc: "Generator", unit: "No" },
+  { no: 53, desc: "Fuel Tank 30,000 lit", unit: "No" },
+  { no: 54, desc: "Tiles Cutter with full set", unit: "No" },
+  { no: 55, desc: "Hand Drill (electrical)", unit: "No" },
+  { no: 56, desc: "Hand Tamper (compactor)", unit: "No" },
+  { no: 57, desc: "Reinforcement Bar Cutting Machine", unit: "No" },
+  { no: 58, desc: "Jigsaw Machine", unit: "No" },
+  { no: 59, desc: "Steel Barding Machine", unit: "No" },
+  { no: 60, desc: "Portable Table Saw (Circular saw)", unit: "No" },
+  { no: 61, desc: "Hammer Drill", unit: "No" },
+  { no: 62, desc: "Hand Push Asphalt Crack Sealer", unit: "No" },
+  { no: 63, desc: "Spray Gun Painting Machine", unit: "No" },
+  { no: 64, desc: "Portable Infrared Asphalt Heater", unit: "No" },
+  { no: 65, desc: "Cement Concrete Cutter", unit: "No" }
+];
+
+const materialItems = [
+  { no: 1, desc: "Capping Material", unit: "m³" },
+  { no: 2, desc: "Sub-Base Material", unit: "m³" },
+  { no: 3, desc: "Base Course Material", unit: "m³" },
+  { no: 4, desc: "Prime-Coat Mix (MC 30)", unit: "Lit." },
+  { no: 5, desc: "Tack-Coat Mix (RC 70)", unit: "Lit." },
+  { no: 6, desc: "Surface Asphalt Concrete (Wearing Course)", unit: "Ton" },
+  { no: 7, desc: "Base Asphalt Concrete (Binder Course)", unit: "Ton" },
+  { no: 8, desc: "Pigmented Asphalt", unit: "Ton" },
+  { no: 9, desc: "C-25 Concrete Mix", unit: "m³" },
+  { no: 10, desc: "C-30 Concrete Mix without pump", unit: "m³" },
+  { no: 11, desc: "C-30 Concrete Mix with pump", unit: "m³" },
+  { no: 12, desc: "C-15 lean Concrete Mix", unit: "m³" },
+  { no: 13, desc: "Harsh mix concrete", unit: "m³" },
+  { no: 14, desc: "Cement OPC", unit: "Quintal" },
+  { no: 15, desc: "Cement PPC", unit: "Quintal" },
+  { no: 16, desc: "Aggregate 02", unit: "m³" },
+  { no: 17, desc: "Aggregate 01", unit: "m³" },
+  { no: 18, desc: "Aggregate 00", unit: "m³" },
+  { no: 19, desc: "Sand", unit: "m³" },
+  { no: 20, desc: "Red ash", unit: "m³" },
+  { no: 21, desc: "Concrete Pipe Ø 60 Cm", unit: "m" },
+  { no: 22, desc: "Concrete Pipe Ø 80 Cm", unit: "m" },
+  { no: 23, desc: "Concrete Pipe Ø 100 Cm", unit: "m" },
+  { no: 24, desc: "Concrete Pipe Ø 120 Cm", unit: "m" },
+  { no: 25, desc: "Reinforcement Steel 6mm", unit: "kg" },
+  { no: 26, desc: "Reinforcement Steel 8mm", unit: "kg" },
+  { no: 27, desc: "Reinforcement Steel 10mm", unit: "kg" },
+  { no: 28, desc: "Reinforcement Steel 12mm", unit: "kg" },
+  { no: 29, desc: "Reinforcement Steel 14mm", unit: "kg" },
+  { no: 30, desc: "Reinforcement Steel 16mm", unit: "kg" },
+  { no: 31, desc: "Reinforcement Steel 20mm", unit: "kg" },
+  { no: 32, desc: "Reinforcement Steel 24mm", unit: "kg" },
+  { no: 33, desc: "Reinforcement Steel 32mm", unit: "kg" },
+  { no: 34, desc: "Pre-Cast grill", unit: "pcs" },
+  { no: 35, desc: "Precast manhole cover", unit: "pcs" },
+  { no: 36, desc: "Pre-Cast Curbstone", unit: "Ml" },
+  { no: 37, desc: "Curbstone panel", unit: "lm" },
+  { no: 38, desc: "Bolard", unit: "Pcs" },
+  { no: 39, desc: "Stone masonary", unit: "m³" },
+  { no: 40, desc: "Admixture Rapid Curing", unit: "barel" },
+  { no: 41, desc: "Admixture Super Plastisizer", unit: "barel" },
+  { no: 42, desc: "Binding Wire 1.5 mm", unit: "kg" },
+  { no: 43, desc: "Binding Wire 2.5 mm", unit: "kg" },
+  { no: 44, desc: "Eucalyptus wood of Size 06", unit: "pcs" },
+  { no: 45, desc: "Eucalyptus wood of Size 08", unit: "pcs" },
+  { no: 46, desc: "Eucalyptus wood of Size 010", unit: "pcs" },
+  { no: 47, desc: "Eucalyptus wood of Size 012", unit: "pcs" },
+  { no: 48, desc: "Nail 4 cm", unit: "kg" },
+  { no: 49, desc: "Nail 6cm", unit: "kg" },
+  { no: 50, desc: "Nail 7cm", unit: "kg" },
+  { no: 51, desc: "Nail 8cm", unit: "kg" },
+  { no: 52, desc: "Nail 9cm", unit: "kg" },
+  { no: 53, desc: "Nail 10cm", unit: "kg" },
+  { no: 54, desc: "Nail 12cm", unit: "kg" },
+  { no: 55, desc: "Concrete Nail", unit: "kg" },
+  { no: 56, desc: "Roofing Nail", unit: "kg" },
+  { no: 57, desc: "Morale (4*0.04*0.05)", unit: "m³" },
+  { no: 58, desc: "Morale (4*0.07*0.05)", unit: "m³" },
+  { no: 59, desc: "Tawla (4*0.25*0.025)", unit: "m³" },
+  { no: 60, desc: "Tawla (4*0.3*0.025)", unit: "m³" },
+  { no: 61, desc: "Chip-Wood 8mm", unit: "pcs" },
+  { no: 62, desc: "Ply wood (1.22*2.4*0.018)", unit: "pcs" },
+  { no: 63, desc: "UPVC pipe 300mm", unit: "pcs" },
+  { no: 64, desc: "UPVC pipe 110mm", unit: "pcs" },
+  { no: 65, desc: "200mm UPVC (perforated)", unit: "pcs" },
+  { no: 66, desc: "HDPE pipe 200mm", unit: "pcs" },
+  { no: 67, desc: "UPVC pipe 160mm", unit: "pcs" },
+  { no: 68, desc: "RHS Size 50*50", unit: "pcs" },
+  { no: 69, desc: "RHS Size 60*60", unit: "pcs" },
+  { no: 70, desc: "RHS Size 80*80", unit: "pcs" },
+  { no: 71, desc: "RHS Size 100*100", unit: "pcs" },
+  { no: 72, desc: "HCB 20*20*40", unit: "pcs" },
+  { no: 73, desc: "HCB 15*20*40", unit: "pcs" },
+  { no: 74, desc: "HCB 10*20*40", unit: "pcs" },
+  { no: 75, desc: "Aluminum Ladder (long)", unit: "pcs" },
+  { no: 76, desc: "Steel Panel (Formwork)", unit: "m²" },
+  { no: 77, desc: "Corrugated Iron Sheet Gauge 28", unit: "pcs" },
+  { no: 78, desc: "Corrugated Iron Sheet Gauge 30", unit: "pcs" },
+  { no: 79, desc: "Corrugated Iron Sheet Gauge 32", unit: "pcs" },
+  { no: 80, desc: "Ega-500, 4mm roof cover (5m*90cm*4mm)", unit: "pcs" },
+  { no: 81, desc: "Gabion (1.00*2.00)", unit: "m²" },
+  { no: 82, desc: "Diesel (Nafta)", unit: "Lit" },
+  { no: 83, desc: "Gasoline (Benzene)", unit: "Lit" },
+  { no: 84, desc: "Mobile Toilet", unit: "No" },
+  { no: 85, desc: "Road Close up sign", unit: "Pcs" },
+  { no: 86, desc: "Temporary warning sign", unit: "Pcs" },
+  { no: 87, desc: "Road side Safety Light-up Batons", unit: "Pcs" },
+  { no: 88, desc: "Warning Signs & Barrier", unit: "Pcs" },
+  { no: 89, desc: "Temporary Road Signs (different)", unit: "No" },
+  { no: 90, desc: "Reflector Cone Large", unit: "No" },
+  { no: 91, desc: "Reflector Cone Small", unit: "No" },
+  { no: 92, desc: "Reflector (warning tape)", unit: "Roll" },
+  { no: 93, desc: "Water/Sand filled Barrier", unit: "No" },
+  { no: 94, desc: "Mobile Dressing Room", unit: "No" },
+  { no: 95, desc: "Safety Vest", unit: "No" },
+  { no: 96, desc: "Communication Radio", unit: "No" },
+  { no: 97, desc: "Total station Instrument", unit: "No" },
+  { no: 98, desc: "Levelling Instrument", unit: "No" },
+  { no: 99, desc: "Reflector Prism (default)", unit: "No" },
+  { no: 100, desc: "Reflector Prism Pole (4m)", unit: "No" },
+  { no: 101, desc: "Wooden Tripod", unit: "No" },
+  { no: 102, desc: "Meter (30m length)", unit: "No" },
+  { no: 103, desc: "Hand Held GPS", unit: "No" },
+  { no: 104, desc: "LED-Safety Reflector", unit: "Pcs" },
+  { no: 105, desc: "Distance Meter", unit: "Pcs" },
+  { no: 106, desc: "Pocket Meter (5m length)", unit: "No" },
+  { no: 107, desc: "Yebrut Kabo", unit: "m" },
+  { no: 108, desc: "Yeshera Kabo", unit: "No" },
+  { no: 109, desc: "Yekabo Maseria", unit: "No" },
+  { no: 110, desc: "Masons String (Ye-anatsi Sibago)", unit: "m" },
+  { no: 111, desc: "Carpenter String (Ye-anatsi Sibago)", unit: "m" },
+  { no: 112, desc: "Shovel (Akafa)", unit: "No" },
+  { no: 113, desc: "Palm leaf broom (YezenbabaMetregiya )", unit: "No" },
+  { no: 114, desc: "Plastic broom (Yeplastic Metregiya)", unit: "No" },
+  { no: 115, desc: "Hacksaw ( Yebret Mekurecha segeto)", unit: "No" },
+  { no: 116, desc: "Wood planer blade (Yenchet Milach)", unit: "Packet" },
+  { no: 117, desc: "Pickaxe (Doma)", unit: "No" },
+  { no: 118, desc: "Sledgehammer (Dijino)", unit: "No" },
+  { no: 119, desc: "Metal cutting disc (Yebret Mekurecha Disc)", unit: "Packet" },
+  { no: 120, desc: "Forka", unit: "No" },
+  { no: 121, desc: "Wheel barrow (Gari)", unit: "No" },
+  { no: 122, desc: "Senkelo ", unit: "No" },
+  { no: 123, desc: "Barrel ", unit: "No" },
+  { no: 124, desc: "Plate", unit: "No" },
+  { no: 125, desc: "Cone", unit: "No" },
+  { no: 126, desc: "Funnel", unit: "No" },
+  { no: 127, desc: "Pan", unit: "No" },
+  { no: 128, desc: "Hammer", unit: "No" },
+  { no: 129, desc: "Slum Cone", unit: "No" },
+  { no: 130, desc: "Tile (Zigzag)", unit: "m²" },
+  { no: 131, desc: "Tile (S shape)", unit: "m²" },
+  { no: 132, desc: "Tile (Hexagon)", unit: "m²" },
+  { no: 133, desc: "Seive (1.18, 0.300)", unit: "Each" },
+  { no: 134, desc: "Sculp", unit: "No" },
+];
+
+
+// ── AUTO CALCULATE MATERIAL QUARTERS ──
+function autoCalculateMaterialQuarters(row) {
+  const total = parseFloat(row.totalQty || 0);
+
+  if (!isNaN(total) && total !== 0) {
+
+    // Units requiring whole numbers
+    const wholeUnits = ['No', 'Packet', 'Pcs', 'Quintal'];
+
+    if (wholeUnits.includes(row.unit)) {
+
+      let q1 = Math.round(total * 0.20);
+      let q2 = Math.round(total * 0.30);
+      let q3 = Math.round(total * 0.25);
+
+      // Final quarter adjusted so total never exceeds Total Quantity
+      let q4 = Math.round(total - (q1 + q2 + q3));
+
+      // Safety adjustment
+      const sum = q1 + q2 + q3 + q4;
+
+      if (sum > total) {
+        q4 -= (sum - total);
+      }
+
+      row.q1 = q1;
+      row.q2 = q2;
+      row.q3 = q3;
+      row.q4 = q4;
+
+    } else {
+
+      row.q1 = (total * 0.20).toFixed(2);
+      row.q2 = (total * 0.30).toFixed(2);
+      row.q3 = (total * 0.25).toFixed(2);
+      row.q4 = (total * 0.25).toFixed(2);
+
+    }
+  }
+}
+
+// ── RENDER ──
+
+// ── IN-MEMORY STORE: tableData[category][region] = [{no,desc,unit,cols...}] ──
+const tableData = {};
+function storeKey() { return `${currentCategory}__${currentRegion}`; }
+
+function initStore(cat, reg) {
+  const key = `${cat}__${reg}`;
+  if (tableData[key]) return;
+  const base = cat === 'machinery' ? machineryItems : materialItems;
+  const cols = cat === 'machinery'
+    ? ['annualDemand','ownForce','toPurchase','rental','q1','q2','q3','q4']
+    : ['totalQty','q1','q2','q3','q4'];
+  tableData[key] = base.map(item => {
+    const row = { no: item.no, desc: item.desc, unit: item.unit, amh: !!item.amh };
+    cols.forEach(c => row[c] = '');
+    return row;
+  });
+}
+
+
+// ── DUPLICATE DATA FOR TOTAL DIRECTORATE ──
+initStore('machinery', 'total');
+initStore('materials', 'total');
+
+function getRows() {
+  initStore(currentCategory, currentRegion);
+  return tableData[storeKey()];
+}
+
+// ── EDIT STATE ──
+let editMode = false;
+
+function regionLabel(r) {
+  if (r === 'total')     return 'Total Directorate';
+  if (r === 'equipment') return 'Equipment Team';
+  return r.charAt(0).toUpperCase() + r.slice(1);
+}
+
+// ── THEAD HTML ──
+function machineryTheadHTML(editing) {
+  const extra = editing ? '<th style="background:#111122;text-align:center;width:40px">Del</th>' : '';
+  return `<thead>
+    <tr>
+      <th rowspan="2" style="vertical-align:middle;text-align:center">No.</th>
+      <th rowspan="2" style="vertical-align:middle">Description</th>
+      <th rowspan="2" style="vertical-align:middle;text-align:center">Unit</th>
+      <th rowspan="2" style="vertical-align:middle;white-space:normal;max-width:90px">Annual Demand / Own Force+Rental/</th>
+      <th rowspan="2" style="vertical-align:middle;white-space:normal;max-width:80px">Own Force Available</th>
+      <th colspan="2" style="text-align:center">Additional Required</th>
+      <th class="quarter-header" colspan="4" style="text-align:center">Demand per Quarter</th>
+      ${editing ? '<th rowspan="2" style="background:#111122;text-align:center;width:40px">Del</th>' : ''}
+    </tr>
+    <tr>
+      <th>To Purchase</th><th>Rental</th>
+      <th class="quarter-header" style="text-align:center">1st Quarter</th>
+      <th class="quarter-header" style="text-align:center">2nd Quarter</th>
+      <th class="quarter-header" style="text-align:center">3rd Quarter</th>
+      <th class="quarter-header" style="text-align:center">4th Quarter</th>
+    </tr>
+  </thead>`;
+}
+
+function materialsTheadHTML(editing) {
+  return `<thead>
+    <tr>
+      <th rowspan="2" style="vertical-align:middle;text-align:center">No.</th>
+      <th rowspan="2" style="vertical-align:middle">Material Description</th>
+      <th rowspan="2" style="vertical-align:middle;text-align:center">Unit</th>
+      <th rowspan="2" style="vertical-align:middle;text-align:center">Total Quantity</th>
+      <th class="quarter-header" colspan="4" style="text-align:center">Demand per Quarter</th>
+      ${editing ? '<th rowspan="2" style="background:#111122;text-align:center;width:40px">Del</th>' : ''}
+    </tr>
+    <tr>
+      <th class="quarter-header" style="text-align:center">1st Quarter</th>
+      <th class="quarter-header" style="text-align:center">2nd Quarter</th>
+      <th class="quarter-header" style="text-align:center">3rd Quarter</th>
+      <th class="quarter-header" style="text-align:center">4th Quarter</th>
+    </tr>
+  </thead>`;
+}
+
+// ── ROW HTML ──
+function cellVal(val) {
+  return val !== '' && val !== undefined ? val : '—';
+}
+
+function editInput(val, field, idx) {
+  const isDesc = field === 'desc' || field === 'unit';
+  return `<input type="text" value="${val||''}"
+    oninput="updateCell(${idx},'${field}',this.value)"
+    style="width:100%;border:1px solid #d5cfc4;border-radius:3px;padding:0.25rem 0.4rem;
+           font-family:inherit;font-size:0.8rem;background:#fffef9;color:#1a1a2e;outline:none;">`;
+}
+
+function buildRow(row, idx, editing) {
+  const isMachinery = currentCategory === 'machinery';
+  const machineCols = ['annualDemand','ownForce','toPurchase','rental','q1','q2','q3','q4'];
+  const materialCols = ['totalQty','q1','q2','q3','q4'];
+  const cols = isMachinery ? machineCols : materialCols;
+  const dc = row.amh ? 'td-desc amh-cell' : 'td-desc';
+
+  const noCell   = editing ? `<td class="td-no">${editInput(row.no,'no',idx)}</td>` : `<td class="td-no">${row.no}</td>`;
+  const descCell = editing ? `<td class="${dc}">${editInput(row.desc,'desc',idx)}</td>` : `<td class="${dc}">${row.desc}</td>`;
+  const unitCell = editing ? `<td class="td-unit">${editInput(row.unit,'unit',idx)}</td>` : `<td class="td-unit" style="text-align:center">${row.unit}</td>`;
+  const dataCells = cols.map(c =>
+    editing
+      ? `<td class="quarter-cell" style="padding:0.3rem 0.4rem">${editInput(row[c],c,idx)}</td>`
+      : `<td class="quarter-cell">${cellVal(row[c])}</td>`
+  ).join('');
+
+  let delCell = '';
+  if (editing) {
+    const baseLen = isMachinery ? machineryItems.length : materialItems.length;
+    const isOriginalRow = idx < baseLen;
+    if (isOriginalRow && !isAdmin()) {
+      // Non-admin: show locked icon, no delete allowed on original rows
+      delCell = `<td style="text-align:center;padding:0.3rem">
+        <span title="Only Admin can delete original rows"
+          style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:0.85rem;opacity:0.4;cursor:not-allowed">🔒</span>
+      </td>`;
+    } else {
+      delCell = `<td style="text-align:center;padding:0.3rem"><button onclick="deleteRow(${idx})"
+          style="background:var(--rust);color:white;border:none;border-radius:3px;width:24px;height:24px;cursor:pointer;font-size:0.9rem;line-height:1">✕</button></td>`;
+    }
+  }
+
+  return `<tr>${noCell}${descCell}${unitCell}${dataCells}${delCell}</tr>`;
+}
+
+// ── MUTATORS ──
+function updateCell(idx, field, value) {
+  const rows = getRows();
+  rows[idx][field] = value;
+
+  // Auto calculate material quarters without full table refresh
+  if (currentCategory === 'materials' && field === 'totalQty') {
+
+    const total = parseFloat(value || 0);
+
+    if (!isNaN(total)) {
+
+      const wholeUnits = ['No', 'Packet', 'Pcs', 'Quintal'];
+
+      if (wholeUnits.includes(rows[idx].unit)) {
+
+        let q1 = Math.round(total * 0.20);
+        let q2 = Math.round(total * 0.30);
+        let q3 = Math.round(total * 0.25);
+        let q4 = Math.round(total - (q1 + q2 + q3));
+
+        const sum = q1 + q2 + q3 + q4;
+
+        if (sum > total) {
+          q4 -= (sum - total);
+        }
+
+        rows[idx].q1 = q1;
+        rows[idx].q2 = q2;
+        rows[idx].q3 = q3;
+        rows[idx].q4 = q4;
+
+      } else {
+
+        rows[idx].q1 = (total * 0.20).toFixed(2);
+        rows[idx].q2 = (total * 0.30).toFixed(2);
+        rows[idx].q3 = (total * 0.25).toFixed(2);
+        rows[idx].q4 = (total * 0.25).toFixed(2);
+
+      }
+
+      // Update quarter inputs directly
+      const rowInputs = document.querySelectorAll('tbody tr')[idx]
+        ?.querySelectorAll('input');
+
+      if (rowInputs && rowInputs.length >= 8) {
+        rowInputs[4].value = rows[idx].q1;
+        rowInputs[5].value = rows[idx].q2;
+        rowInputs[6].value = rows[idx].q3;
+        rowInputs[7].value = rows[idx].q4;
+      }
+    }
+  }
+}
+
+function deleteRow(idx) {
+  // Guard: non-admin cannot delete original (base) rows
+  const baseLen = currentCategory === 'machinery' ? machineryItems.length : materialItems.length;
+  if (idx < baseLen && !isAdmin()) {
+    showToast('⛔ Only Admin can delete original rows');
+    return;
+  }
+  const rows = getRows();
+  rows.splice(idx, 1);
+  // Sync total: remove that row only if no other region has a row at that index
+  if (currentRegion !== 'total') {
+    const sourceRegions = currentCategory === 'machinery' ? MACHINERY_REGIONS : MATERIALS_REGIONS;
+    const otherRegions = sourceRegions.filter(r => r !== currentRegion);
+    const anyOtherHasRow = otherRegions.some(r => {
+      const key = `${currentCategory}__${r}`;
+      return tableData[key] && tableData[key].length > idx;
+    });
+    if (!anyOtherHasRow) {
+      const totalKey = `${currentCategory}__total`;
+      if (tableData[totalKey] && tableData[totalKey].length > idx) {
+        tableData[totalKey].splice(idx, 1);
+      }
+    }
+  }
+  renderContent();
+}
+
+function addRow() {
+  const rows = getRows();
+  const isMachinery = currentCategory === 'machinery';
+  const newRow = { no: rows.length + 1, desc: 'New Item', unit: 'No', amh: false };
+  const cols = isMachinery
+    ? ['annualDemand','ownForce','toPurchase','rental','q1','q2','q3','q4']
+    : ['totalQty','q1','q2','q3','q4'];
+  cols.forEach(c => newRow[c] = '');
+  rows.push(newRow);
+
+  // Sync: ensure Total Directorate also gets a matching row at this index
+  if (currentRegion !== 'total' && !(currentRegion === 'equipment' && currentCategory === 'materials')) {
+    const totalKey = `${currentCategory}__total`;
+    if (!tableData[totalKey]) initStore(currentCategory, 'total');
+    const totalRows = tableData[totalKey];
+    const newIdx = rows.length - 1;
+    if (totalRows.length <= newIdx) {
+      const totalRow = { no: newRow.no, desc: newRow.desc, unit: newRow.unit, amh: false };
+      cols.forEach(c => totalRow[c] = '');
+      totalRows.push(totalRow);
+    }
+  }
+
+  renderContent();
+  setTimeout(() => {
+    const wrap = document.querySelector('.table-wrap');
+    if (wrap) wrap.scrollTop = wrap.scrollHeight;
+  }, 50);
+}
+
+function toggleEdit() {
+  editMode = !editMode;
+  renderContent();
+  if (editMode) {
+    // scroll to toolbar
+    document.getElementById('toolbar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function saveData() {
+  editMode = false;
+  renderContent();
+  showToast('✓ Changes saved successfully');
+}
+
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:2rem;right:2rem;background:var(--sage);color:white;padding:0.75rem 1.25rem;border-radius:6px;font-size:0.82rem;font-weight:600;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:opacity 0.4s';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.style.opacity = '0', 2500);
+}
+
+// ── DOWNLOAD ──
+function downloadExcel() {
+  const rows = getRows();
+  const isMachinery = currentCategory === 'machinery';
+  const label = regionLabel(currentRegion);
+  const catLabel = isMachinery ? 'Machinery_Vehicles' : 'Construction_Materials';
+
+  const headers = isMachinery
+    ? ['No','Description','Unit','Annual Demand','Own Force','To Purchase','Rental','Q1','Q2','Q3','Q4']
+    : ['No','Material Description','Unit','Total Quantity','Q1','Q2','Q3','Q4'];
+  const cols = isMachinery
+    ? ['no','desc','unit','annualDemand','ownForce','toPurchase','rental','q1','q2','q3','q4']
+    : ['no','desc','unit','totalQty','q1','q2','q3','q4'];
+
+  const titleRow = [`Addis Ababa City Roads Authority - Road Maintenance Procurement Plan 2019`];
+  const subRow   = [`${catLabel.replace('_',' ')} - ${label} Region`];
+
+  const wsData = [
+    titleRow,
+    subRow,
+    [],
+    headers,
+    ...rows.map(r => cols.map(c => r[c] ?? ''))
+  ];
+
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+  // Merge title cell across columns
+  const colCount = headers.length;
+  ws['!merges'] = [
+    { s:{r:0,c:0}, e:{r:0,c:colCount-1} },
+    { s:{r:1,c:0}, e:{r:1,c:colCount-1} }
+  ];
+
+  // Set column widths
+  ws['!cols'] = [{ wch:6 }, { wch:40 }, { wch:10 }, ...Array(colCount-3).fill({ wch:14 })];
+
+  XLSX.utils.book_append_sheet(wb, ws, label + ' Region');
+  XLSX.writeFile(wb, `AACRA_${catLabel}_${label}_Region_2019.xlsx`);
+  showToast('⬇ Excel downloaded');
+}
+
+function downloadHTML() {
+  // Snapshot the current table as a clean printable HTML
+  const rows = getRows();
+  const isMachinery = currentCategory === 'machinery';
+  const label = regionLabel(currentRegion);
+  const catLabel = isMachinery ? 'Machinery & Vehicles' : 'Construction Materials';
+  const thead = isMachinery ? machineryTheadHTML(false) : materialsTheadHTML(false);
+  const tbody = rows.map((row, i) => buildRow(row, i, false)).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>AACRA - ${catLabel} - ${label} Region</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:11px;margin:20px;color:#1a1a2e}
+    h2{font-size:14px;margin-bottom:4px} .sub{color:#888;font-size:11px;margin-bottom:16px}
+    table{width:100%;border-collapse:collapse}
+    th{background:#1a1a2e;color:#f5f0e8;padding:6px 8px;font-size:10px;text-align:left}
+    td{padding:5px 8px;border-bottom:1px solid #e8e3d8;vertical-align:middle}
+    tr:hover{background:#faf8f4}
+    .td-no{text-align:center;color:#8b6914;font-weight:600;font-size:10px}
+    .quarter-cell{text-align:center;border-left:1px solid #e8e3d8;color:#555}
+    .quarter-header{text-align:center;border-left:2px solid rgba(200,168,75,0.5)}
+  </style></head><body>
+  <h2>Addis Ababa City Roads Authority — Road Maintenance Procurement Plan 2019</h2>
+  <div class="sub">${catLabel} · ${label} Region · Budget Year 2019 E.C.</div>
+  <table>${thead}<tbody>${tbody}</tbody></table>
+  <div style="margin-top:30px;width:100%;display:flex;justify-content:space-between;gap:20px;">
+    <div style="width:30%;text-align:center;">
+      <p><strong>Prepared by:</strong><br>Office Engineer</p>
+      <br><br><div style="border-top:1px solid #000;">Signature</div>
+    </div>
+    <div style="width:30%;text-align:center;">
+      <p><strong>Checked by:</strong><br>Engineering Service Team Leader</p>
+      <br><br><div style="border-top:1px solid #000;">Signature</div>
+    </div>
+    <div style="width:30%;text-align:center;">
+      <p><strong>Approved by:</strong><br>Project Manager</p>
+      <br><br><div style="border-top:1px solid #000;">Signature</div>
+    </div>
+  </div>
+  <div class="page-number"></div>
+</body></html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `AACRA_${catLabel.replace(/[^a-z0-9]/gi,'_')}_${label}_Region_2019.html`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('⬇ HTML downloaded');
+}
+
+
+
+// ── APPROVAL BANNER RENDERER ──
+function renderApprovalBanner() {
+  if (isAdmin()) return ''; // Admin always sees downloads, no banner needed
+  const status = getApprovalStatus(currentRegion, currentCategory);
+  const catLabel = currentCategory === 'machinery' ? 'Machinery & Vehicles' : 'Construction Materials';
+  const label = regionLabel(currentRegion);
+
+  if (!status) {
+    return `<div class="approval-banner">
+      <span class="banner-icon">&#128274;</span>
+      <div class="banner-text">
+        <strong>Download Approval Required</strong>
+        Downloads for ${label} Region — ${catLabel} are locked. Request approval from Admin to enable downloading.
+      </div>
+      <button class="request-approval-btn" onclick="requestApproval()">&#128203; Request Approval</button>
+    </div>`;
+  }
+  if (status === 'pending') {
+    return `<div class="approval-banner">
+      <span class="banner-icon">&#9203;</span>
+      <div class="banner-text">
+        <strong>Approval Pending</strong>
+        Your download request for ${label} Region — ${catLabel} has been submitted and is awaiting Admin review. Downloads are locked until approved.
+      </div>
+      <button class="request-approval-btn" disabled>&#9203; Waiting for Approval…</button>
+    </div>`;
+  }
+  if (status === 'approved') {
+    return `<div class="approval-banner approved">
+      <span class="banner-icon">&#9989;</span>
+      <div class="banner-text">
+        <strong>Download Approved</strong>
+        Admin has approved downloads for ${label} Region — ${catLabel}. You may now download in any format.
+      </div>
+    </div>`;
+  }
+  if (status === 'rejected') {
+    return `<div class="approval-banner rejected">
+      <span class="banner-icon">&#10060;</span>
+      <div class="banner-text">
+        <strong>Request Rejected</strong>
+        Your download request for ${label} Region — ${catLabel} was rejected by Admin. You may submit a new request.
+      </div>
+      <button class="request-approval-btn" onclick="requestApproval()">&#128203; Request Again</button>
+    </div>`;
+  }
+  return '';
+}
+
+function renderDownloadButtons() {
+  const canDownload = isAdmin() || getApprovalStatus(currentRegion, currentCategory) === 'approved';
+  if (canDownload) {
+    return `
+      <button onclick="downloadExcel()" style="background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent);padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">
+        &#11015; Excel
+      </button>
+      <button onclick="downloadHTML()" style="background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent);padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">
+        &#11015; HTML
+      </button>
+      <button onclick="downloadPDF()" style="background:var(--rust);color:white;border:1.5px solid var(--rust);padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer">
+        &#11015; PDF
+      </button>`;
+  } else {
+    const tip = 'title="Download locked — awaiting Admin approval"';
+    return `
+      <button class="download-locked-btn" ${tip} style="border:1.5px solid #ccc;padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;" disabled>
+        &#128274; Excel
+      </button>
+      <button class="download-locked-btn" ${tip} style="border:1.5px solid #ccc;padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;" disabled>
+        &#128274; HTML
+      </button>
+      <button class="download-locked-btn" ${tip} style="border:1.5px solid #ccc;padding:0.5rem 1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;" disabled>
+        &#128274; PDF
+      </button>`;
+  }
+}
+
+// ── Update pending badge count on admin button ──
+function updatePendingBadge() {
+  const badge = document.getElementById('pending-badge');
+  if (!badge) return;
+  const count = pendingCount();
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'inline-block' : 'none';
+}
+
+// ── RENDER ──
+
+// ── AUTO TOTAL DIRECTORATE SUMMATION ──
+function updateTotalDirectorate(category) {
+  const regions = category === 'machinery' ? MACHINERY_REGIONS : MATERIALS_REGIONS;
+  const numericFields = category === 'machinery'
+    ? ['annualDemand', 'ownForce', 'toPurchase', 'rental', 'q1', 'q2', 'q3', 'q4']
+    : ['totalQty', 'q1', 'q2', 'q3', 'q4'];
+  const cols = numericFields;
+
+  const totalKey = `${category}__total`;
+  if (!tableData[totalKey]) initStore(category, 'total');
+  const totalRows = tableData[totalKey];
+
+  // Find max row count across all regions
+  let maxLen = totalRows.length;
+  regions.forEach(r => {
+    const key = `${category}__${r}`;
+    if (tableData[key]) maxLen = Math.max(maxLen, tableData[key].length);
+  });
+
+  // Ensure total has enough rows; fill from the first region that has the row
+  while (totalRows.length < maxLen) {
+    const newIdx = totalRows.length;
+    // Find a region that has a row at this index to copy desc/unit from
+    let template = null;
+    for (const r of regions) {
+      const key = `${category}__${r}`;
+      if (tableData[key] && tableData[key][newIdx]) { template = tableData[key][newIdx]; break; }
+    }
+    const blankRow = template
+      ? { no: template.no, desc: template.desc, unit: template.unit, amh: false }
+      : { no: newIdx + 1, desc: 'New Item', unit: 'No', amh: false };
+    cols.forEach(c => blankRow[c] = 0);
+    totalRows.push(blankRow);
+  }
+
+  // Reset numeric fields to 0
+  totalRows.forEach(row => cols.forEach(f => row[f] = 0));
+
+  // Sum across all regions
+  regions.forEach(region => {
+    const key = `${category}__${region}`;
+    if (!tableData[key]) return;
+    tableData[key].forEach((row, idx) => {
+      if (!totalRows[idx]) return;
+      // Sync desc/unit from region rows that are beyond the base list
+      const baseLen = category === 'machinery' ? machineryItems.length : materialItems.length;
+      if (idx >= baseLen) {
+        totalRows[idx].desc = row.desc;
+        totalRows[idx].unit = row.unit;
+        totalRows[idx].no   = row.no;
+      }
+      cols.forEach(field => {
+        const v = parseFloat(row[field] || 0);
+        if (!isNaN(v)) totalRows[idx][field] = (parseFloat(totalRows[idx][field] || 0)) + v;
+      });
+    });
+  });
+
+  // Format: zero → empty, decimals → 2dp
+  totalRows.forEach(row => {
+    cols.forEach(f => {
+      if (row[f] === 0) row[f] = '';
+      else if (!Number.isInteger(row[f])) row[f] = parseFloat(row[f].toFixed(2));
+    });
+  });
+}
+
+function renderContent() {
+
+  updateTotalDirectorate('machinery');
+  updateTotalDirectorate('materials');
+  // Patch: update pending count badge each render
+  updatePendingBadge();
+
+  initStore(currentCategory, currentRegion);
+  const rows = getRows();
+  const isMachinery = currentCategory === 'machinery';
+  const label = regionLabel(currentRegion);
+  const title = isMachinery ? 'Machinery &amp; Vehicles' : 'Construction Materials';
+  const amhTitle = isMachinery ? 'የማሽነሪ እና ተሽከርካሪ ፍላጎት' : 'የግንባታ ግብዓት ፍላጎት ዝርዝር';
+  const thead = isMachinery ? machineryTheadHTML(editMode) : materialsTheadHTML(editMode);
+  if (currentCategory === 'materials') {
+    rows.forEach(row => autoCalculateMaterialQuarters(row));
+  }
+
+  const tbody = rows.map((row, i) => buildRow(row, i, editMode)).join('');
+
+  document.getElementById('content-panel').innerHTML = `
+    <div class="section-header">
+      <h2>${title} — ${label} Region</h2>
+      <span class="amh">${amhTitle}</span>
+      <span class="region-badge">${label}</span>
+      <span class="count-badge">${rows.length} Items</span>
+    </div>
+
+    <!-- APPROVAL BANNER -->
+    ${renderApprovalBanner()}
+
+    <!-- TOOLBAR -->
+    <div id="toolbar" style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center">
+      ${editMode ? `
+        <button onclick="saveData()" style="background:var(--sage);color:white;border:none;padding:0.5rem 1.1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:0.4rem">
+          &#128190; Save Changes
+        </button>
+        <button onclick="addRow()" style="background:var(--accent-dark);color:white;border:none;padding:0.5rem 1.1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:0.4rem">
+          &#xFF0B; Add Row
+        </button>
+        <button onclick="toggleEdit()" style="background:transparent;color:var(--rust);border:1.5px solid var(--rust);padding:0.5rem 1.1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer">
+          &#10005; Cancel
+        </button>
+      ` : `
+        <button onclick="toggleEdit()" style="background:var(--ink);color:var(--paper);border:none;padding:0.5rem 1.1rem;border-radius:4px;font-weight:600;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:0.4rem">
+          &#9998;&#65039; Edit
+        </button>
+      `}
+      <div style="margin-left:auto;display:flex;gap:0.5rem">
+        ${renderDownloadButtons()}
+      </div>
+    </div>
+
+    ${editMode ? `<div style="background:rgba(200,168,75,0.12);border-left:3px solid var(--accent);padding:0.6rem 1rem;font-size:0.78rem;color:var(--accent-dark);margin-bottom:0.75rem;border-radius:0 4px 4px 0">
+      &#9998;&#65039; <strong>Edit mode active</strong> — Click any cell to edit. Use <em>Add Row</em> to append. Click <em>&#10005;</em> to delete a row. Hit <em>Save Changes</em> when done.
+    </div>` : ''}
+
+    <div class="table-wrap" style="max-height:65vh;overflow-y:auto">
+      <table>${thead}<tbody>${tbody}</tbody></table>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot dot-pending"></div> Quantities to be filled by ${label} Region project office</div>
+      <div class="legend-item">— Empty cells indicate no quantity set at planning stage</div>
+    </div>`;
+}
+
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const rows = getRows();
+  const isMachinery = currentCategory === 'machinery';
+  const label    = regionLabel(currentRegion);
+  const catLabel = isMachinery ? 'Machinery & Vehicles' : 'Construction Materials';
+  const today    = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'long', year:'numeric' });
+
+  // ── Custom margins (mm) — easy to adjust ──
+  const ML = 12;   // left
+  const MR = 12;   // right
+  const MT = 6;    // top (space above authority bar)
+  const MB = 6;    // bottom (space below page-number strip)
+
+  // ── Page & zone dimensions ──
+  const pageW  = 297;
+  const pageH  = 210;
+  const topBarH = 18;   // authority header bar height
+  const accentH = 1.2;  // gold accent line under bar
+  const sigH    = 36;   // signature block height
+  const pgNumH  = 7;    // page-number strip height
+  const tableW  = pageW - ML - MR;
+
+  // ── Colour palette ──
+  // Top bar: deep navy  
+  const C_NAV   = [15, 40, 80];        // rich navy blue
+  const C_GOLD  = [197, 150, 40];      // gold accent
+  // Table header — row 1 (main): teal-green
+  const C_H1    = [22, 100, 90];       // deep teal
+  // Table header — row 2 / quarter sub-header: slightly lighter teal
+  const C_H2    = [30, 130, 115];      // medium teal
+  // Quarter group header (Demand per Quarter): warm amber
+  const C_QHD   = [180, 100, 20];      // amber/burnt orange
+  // Additional Required group header
+  const C_AREQ  = [70, 90, 130];       // slate blue
+  // Signature strip
+  const C_SIG   = [22, 100, 90];       // match teal
+  const C_TEXT  = [245, 245, 240];     // near-white text on dark bg
+
+  // ── Column widths — sum to tableW (273mm for ML=MR=12) ──
+  // Machinery 11 cols: 8+68+12+19+19+17+16+22+22+22+22 = 247... recalc for 273mm
+  // 8+76+12+20+20+18+17+25+25+25+27 = 273 ✓
+  const mColW   = [8, 76, 12, 20, 20, 18, 17, 25, 25, 25, 27];
+  // Materials 8 cols: 8+100+12+25+32+32+32+32 = 273 ✓
+  const matColW = [8, 100, 12, 25, 32, 32, 32, 32];
+  const colWidths = isMachinery ? mColW : matColW;
+
+  // ── Grouped two-row headers ──
+  const machineryHead = [
+    [
+      { content:'No.',                       rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1 } },
+      { content:'Description',               rowSpan:2, styles:{ valign:'middle', halign:'left',   fillColor:C_H1 } },
+      { content:'Unit',                      rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1 } },
+      { content:'Annual Demand\n/ Own Force',rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1 } },
+      { content:'Own Force\nAvailable',      rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1 } },
+      { content:'Additional Required',       colSpan:2, styles:{ halign:'center', fillColor:C_AREQ } },
+      { content:'Demand per Quarter',        colSpan:4, styles:{ halign:'center', fillColor:C_QHD  } },
+    ],
+    [
+      { content:'To\nPurchase', styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'Rental',       styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'1st Quarter',  styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'2nd Quarter',  styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'3rd Quarter',  styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'4th Quarter',  styles:{ halign:'center', fillColor:C_H2 } },
+    ]
+  ];
+  const materialsHead = [
+    [
+      { content:'No.',                  rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1   } },
+      { content:'Material Description', rowSpan:2, styles:{ valign:'middle', halign:'left',   fillColor:C_H1   } },
+      { content:'Unit',                 rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1   } },
+      { content:'Total\nQuantity',      rowSpan:2, styles:{ valign:'middle', halign:'center', fillColor:C_H1   } },
+      { content:'Demand per Quarter',   colSpan:4, styles:{ halign:'center',                 fillColor:C_QHD  } },
+    ],
+    [
+      { content:'1st Quarter', styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'2nd Quarter', styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'3rd Quarter', styles:{ halign:'center', fillColor:C_H2 } },
+      { content:'4th Quarter', styles:{ halign:'center', fillColor:C_H2 } },
+    ]
+  ];
+
+  const machineryColKeys = ['no','desc','unit','annualDemand','ownForce','toPurchase','rental','q1','q2','q3','q4'];
+  const materialsColKeys = ['no','desc','unit','totalQty','q1','q2','q3','q4'];
+  const head    = isMachinery ? machineryHead : materialsHead;
+  const colKeys = isMachinery ? machineryColKeys : materialsColKeys;
+  const body    = rows.map(r => colKeys.map(k => (r[k] !== undefined && r[k] !== '') ? String(r[k]) : '\u2014'));
+
+  // ── Init PDF ──
+  const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+
+  // ── Draw authority top bar ──
+  function drawTopBar() {
+    // Navy bar
+    doc.setFillColor(...C_NAV);
+    doc.rect(0, MT, pageW, topBarH, 'F');
+    // Gold accent stripe
+    doc.setFillColor(...C_GOLD);
+    doc.rect(0, MT + topBarH, pageW, accentH, 'F');
+    // Left side: gold vertical tab
+    doc.setFillColor(...C_GOLD);
+    doc.rect(0, MT, 3, topBarH, 'F');
+
+    doc.setTextColor(...C_TEXT);
+    doc.setFont('helvetica','bold');   doc.setFontSize(10);
+    doc.text('ADDIS ABABA CITY ROADS AUTHORITY', ML + 2, MT + 7);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    doc.text('Road Maintenance Procurement Plan \u2014 Budget Year 2019 E.C.', ML + 2, MT + 13.5);
+
+    doc.setFont('helvetica','bold');   doc.setFontSize(8.5);
+    doc.text(`${catLabel.toUpperCase()} \u00B7 ${label.toUpperCase()} REGION`, pageW - MR, MT + 7, { align:'right' });
+    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    doc.text(`Printed: ${today}`, pageW - MR, MT + 13.5, { align:'right' });
+  }
+
+  // ── Draw signature block ──
+  function drawSignature(pageNum) {
+    const roles  = ['Prepared by',     'Checked by',                     'Approved by'    ];
+    const titles = ['Office Engineer',  'Engineering Service Team Leader', 'Project Manager'];
+    const bW  = tableW;
+    const cW  = bW / 3;
+    const bTop = pageH - MB - pgNumH - sigH;
+
+    // White fill
+    doc.setFillColor(255,255,255);
+    doc.rect(ML, bTop, bW, sigH, 'F');
+    // Outer border
+    doc.setDrawColor(180,185,190); doc.setLineWidth(0.3);
+    doc.rect(ML, bTop, bW, sigH);
+
+    // Teal header strip
+    doc.setFillColor(...C_SIG);
+    doc.rect(ML, bTop, bW, 8.5, 'F');
+    // Gold accent under strip header
+    doc.setFillColor(...C_GOLD);
+    doc.rect(ML, bTop + 8.5, bW, 0.6, 'F');
+
+    roles.forEach((role, i) => {
+      const x = ML + i * cW;
+      // Dividers
+      if (i > 0) {
+        doc.setDrawColor(180,185,190); doc.setLineWidth(0.2);
+        doc.line(x, bTop, x, bTop + sigH);
+      }
+      // Role label
+      doc.setTextColor(...C_TEXT);
+      doc.setFont('helvetica','bold'); doc.setFontSize(7.5);
+      doc.text(role, x + cW / 2, bTop + 6, { align:'center' });
+      // Job title
+      doc.setTextColor(60,80,90);
+      doc.setFont('helvetica','italic'); doc.setFontSize(6.5);
+      doc.text(titles[i], x + cW / 2, bTop + 15, { align:'center' });
+      // Signature line
+      const lineY = bTop + sigH - 8;
+      doc.setDrawColor(120,130,140); doc.setLineWidth(0.5);
+      doc.line(x + 10, lineY, x + cW - 10, lineY);
+      // Label
+      doc.setTextColor(170,175,180);
+      doc.setFont('helvetica','normal'); doc.setFontSize(5.5);
+      doc.text('Name & Signature / Date', x + cW / 2, lineY + 4, { align:'center' });
+    });
+
+    // Page number
+    doc.setFontSize(7); doc.setTextColor(140,145,150); doc.setFont('helvetica','normal');
+    doc.text(`Page ${pageNum}`, pageW / 2, pageH - MB - 1.5, { align:'center' });
+  }
+
+  // ── Column styles ──
+  const columnStyles = {};
+  const qStart = isMachinery ? 7 : 4;
+  colWidths.forEach((w, i) => {
+    columnStyles[i] = {
+      cellWidth: w,
+      halign: i === 0 ? 'center' : (i === 1 ? 'left' : 'center'),
+      ...(i === 0 && { fontStyle:'bold', textColor:[130,90,15] }),
+      ...(i === 2 && { fontStyle:'italic', textColor:[90,100,110] }),
+      ...(i >= qStart && { textColor:[20,90,80] }),
+    };
+  });
+
+  // ── Table — willDrawCell draws bar+signature before first header cell each page ──
+  const tableStartY = MT + topBarH + accentH + 2;
+  const tableBottom = MB + pgNumH + sigH + 2;
+  let currentPage = 0;
+
+  doc.autoTable({
+    head,
+    body,
+    startY: tableStartY,
+    margin: { top: tableStartY, left: ML, right: MR, bottom: tableBottom },
+    tableWidth: tableW,
+    styles: {
+      fontSize: 7,
+      cellPadding: { top:2.2, bottom:2.2, left:2, right:2 },
+      lineColor: [200,205,210],
+      lineWidth: 0.2,
+      textColor: [30,35,45],
+      valign: 'middle',
+      overflow: 'linebreak',
+    },
+    headStyles: {
+      textColor: [245,245,240],
+      fontStyle: 'bold',
+      fontSize: 7,
+      halign: 'center',
+      cellPadding: { top:3, bottom:3, left:2, right:2 },
+      minCellHeight: 7.5,
+    },
+    columnStyles,
+    alternateRowStyles: { fillColor:[245,250,248] },
+    showHead: 'everyPage',
+    willDrawCell(data) {
+      if (data.section === 'head' && data.row.index === 0 && data.column.index === 0) {
+        const pg = doc.internal.getCurrentPageInfo().pageNumber;
+        if (pg !== currentPage) {
+          currentPage = pg;
+          drawTopBar();
+          drawSignature(pg);
+        }
+      }
+    },
+  });
+
+  const filename = `AACRA_${catLabel.replace(/[^a-z0-9]/gi,'_')}_${label}_Region_2019.pdf`;
+  doc.save(filename);
+  showToast('⬇ PDF downloaded');
+}
+</script>
+<div class="page-number"></div>
+</body>
+</html>
